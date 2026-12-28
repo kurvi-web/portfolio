@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ROAD RUSH - Car Racing Game</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <header class="game-header">
+            <h1>🏎️ ROAD RUSH</h1>
+            <p>Drive Fast. Stay Alive.</p>
+        </header>
+
+        <div class="game-info">
+            <div class="score-box">
+                <span>SCORE</span>
+                <strong id="score">0</strong>
+            </div>
+
+            <div class="score-box">
+                <span>BEST</span>
+                <strong id="bestScore">0</strong>
+            </div>
+        </div>
+
+        <div class="game-wrapper">
+
+            <canvas id="gameCanvas"
+                    width="360"
+                    height="600">
+            </canvas>
+
+            <div class="game-overlay" id="gameOverlay">
+
+                <h2 id="overlayTitle">ROAD RUSH</h2>
+
+                <p id="overlayMessage">
+                    Ready to race? Avoid the enemy cars!
+                </p>
+
+                <button id="actionBtn">
+                    START RACE
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="mobile-controls">
+
+            <button id="leftBtn">◀ LEFT</button>
+
+            <button id="rightBtn">RIGHT ▶</button>
+
+        </div>
+
+        <p class="instructions">
+            Use ← → arrow keys or A and D to drive.
+        </p>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

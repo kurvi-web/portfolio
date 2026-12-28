@@ -1,0 +1,129 @@
+
+/* OLD MONEY CLASSIC THEME */
+
+:root {
+    --ivory: #F3EEE5;
+    --taupe: #D8D0BC;
+    --sage: #58634D;
+    --forest: #303B31;
+
+    --background: #F3EEE5;
+    --text: #303B31;
+    --accent: #58634D;
+    --card: #FFFFFF;
+}
+
+/* Main Website */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Georgia, serif;
+    line-height: 1.7;
+}
+
+/* Navigation */
+header {
+    background: var(--forest);
+    padding: 20px 5%;
+}
+
+header h2 {
+    color: var(--ivory);
+}
+
+nav a {
+    color: var(--ivory);
+    text-decoration: none;
+    margin: 0 12px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--taupe);
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: var(--forest);
+    font-family: Georgia, serif;
+}
+
+/* Sections */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+/* Cards */
+.card {
+    background: var(--card);
+    border: 1px solid var(--taupe);
+    border-radius: 8px;
+    padding: 30px;
+    margin: 20px auto;
+    box-shadow: 0 5px 20px rgba(48,59,49,0.08);
+}
+
+/* Buttons */
+button, .btn {
+    background: var(--forest);
+    color: var(--ivory);
+    border: 1px solid var(--forest);
+    padding: 12px 28px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+button:hover, .btn:hover {
+    background: var(--sage);
+}
+
+/* Contact Form */
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    background: #FFFFFF;
+    border: 1px solid var(--taupe);
+    border-radius: 5px;
+    color: var(--forest);
+    font-family: Georgia, serif;
+}
+
+input:focus, textarea:focus {
+    outline: 1px solid var(--sage);
+}
+
+/* Footer */
+footer {
+    background: var(--forest);
+    color: var(--ivory);
+    padding: 25px;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container {
+        width: 92%;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+}

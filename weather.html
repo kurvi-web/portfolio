@@ -1,0 +1,423 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weatherly | Weather Forecast</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e4eaff, #f4e8ff, #fff0f5);
+    min-height: 100vh;
+    padding: 30px 15px;
+    color: #403858;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 42px;
+    color: #7663a8;
+}
+
+header p {
+    color: #9187a5;
+    font-size: 14px;
+}
+
+.search-box {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 16px 20px;
+    border: 1px solid #e5ddf5;
+    border-radius: 15px;
+    outline: none;
+    font-size: 15px;
+    background: white;
+}
+
+.search-box button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 15px;
+    background: #8672bd;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.search-box button:hover {
+    background: #665397;
+}
+
+#message {
+    text-align: center;
+    margin: 10px;
+    color: #a14d6c;
+}
+
+.weather-card {
+    background: rgba(255,255,255,0.8);
+    border: 1px solid white;
+    border-radius: 28px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(105,85,145,0.12);
+}
+
+.location {
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.date {
+    color: #958ba5;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.weather-icon {
+    font-size: 95px;
+    margin: 20px 0 5px;
+}
+
+.temperature {
+    font-size: 65px;
+    color: #7663a8;
+    font-weight: 600;
+}
+
+.condition {
+    color: #89809b;
+    font-size: 17px;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.detail {
+    background: #f5f0ff;
+    border-radius: 20px;
+    padding: 20px 10px;
+}
+
+.detail span {
+    font-size: 27px;
+}
+
+.detail p {
+    font-size: 12px;
+    color: #9187a5;
+    margin: 8px 0;
+}
+
+.detail h3 {
+    font-size: 17px;
+    color: #65548f;
+}
+
+.section-title {
+    margin: 35px 0 18px;
+    color: #7663a8;
+    font-size: 22px;
+}
+
+.forecast {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+}
+
+.forecast-item {
+    background: rgba(255,255,255,0.85);
+    border-radius: 18px;
+    padding: 18px 8px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(105,85,145,0.07);
+}
+
+.forecast-item p {
+    font-size: 13px;
+    color: #786d91;
+}
+
+.forecast-item .icon {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.forecast-item strong {
+    color: #665397;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #958ba5;
+    font-size: 12px;
+}
+
+@media(max-width:550px) {
+    .forecast {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .details {
+        gap: 7px;
+    }
+
+    .detail {
+        padding: 15px 5px;
+    }
+
+    .detail h3 {
+        font-size: 13px;
+    }
+
+    header h1 {
+        font-size: 34px;
+    }
+
+    .temperature {
+        font-size: 55px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>☁ Weatherly</h1>
+    <p>Your beautiful everyday weather companion</p>
+</header>
+
+<div class="search-box">
+    <input type="text" id="cityInput"
+    placeholder="🔍 Search your city...">
+    <button onclick="getWeather()">Search</button>
+</div>
+
+<p id="message"></p>
+
+<section class="weather-card">
+
+    <h2 class="location" id="city">Ahmedabad</h2>
+    <p class="date" id="date">Loading date...</p>
+
+    <div class="weather-icon" id="icon">☀️</div>
+
+    <h1 class="temperature" id="temperature">--°C</h1>
+
+    <p class="condition" id="condition">Loading weather...</p>
+
+    <div class="details">
+
+        <div class="detail">
+            <span>💧</span>
+            <p>Humidity</p>
+            <h3 id="humidity">--%</h3>
+        </div>
+
+        <div class="detail">
+            <span>🌬️</span>
+            <p>Wind Speed</p>
+            <h3 id="wind">-- km/h</h3>
+        </div>
+
+        <div class="detail">
+            <span>🌡️</span>
+            <p>Feels Like</p>
+            <h3 id="feels">--°C</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<h2 class="section-title">✨ 7 Days Forecast</h2>
+
+<div class="forecast" id="forecast">
+    <p>Loading forecast...</p>
+</div>
+
+<footer>
+    Made with ☁️ by Weatherly |
+    Weather data powered by Open-Meteo
+</footer>
+
+</div>
+
+<script>
+
+function getIcon(code) {
+    if (code === 0) return "☀️";
+    if ([1,2].includes(code)) return "🌤️";
+    if (code === 3) return "☁️";
+    if ([45,48].includes(code)) return "🌫️";
+    if ([51,53,55,61,63,65,80,81,82].includes(code)) return "🌧️";
+    if ([71,73,75,77,85,86].includes(code)) return "❄️";
+    if ([95,96,99].includes(code)) return "⛈️";
+    return "🌥️";
+}
+
+function getCondition(code) {
+    if (code === 0) return "Clear Sky";
+    if ([1,2].includes(code)) return "Partly Cloudy";
+    if (code === 3) return "Overcast";
+    if ([45,48].includes(code)) return "Foggy";
+    if ([51,53,55,61,63,65,80,81,82].includes(code)) return "Rainy";
+    if ([71,73,75,77,85,86].includes(code)) return "Snowy";
+    if ([95,96,99].includes(code)) return "Thunderstorm";
+    return "Cloudy";
+}
+
+async function getWeather(city = document.getElementById("cityInput").value.trim()) {
+
+    const message = document.getElementById("message");
+
+    if (!city) {
+        message.innerText = "Please enter a city name!";
+        return;
+    }
+
+    try {
+
+        message.innerText = "Loading weather...";
+
+        const geoURL =
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
+
+        const geoResponse = await fetch(geoURL);
+
+        if (!geoResponse.ok) throw new Error("Location service unavailable.");
+
+        const geoData = await geoResponse.json();
+
+        if (!geoData.results || geoData.results.length === 0) {
+            throw new Error("City not found! Try another city.");
+        }
+
+        const location = geoData.results[0];
+
+        const weatherURL =
+        `https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7`;
+
+        const response = await fetch(weatherURL);
+
+        if (!response.ok) throw new Error("Weather service unavailable.");
+
+        const data = await response.json();
+
+        const current = data.current;
+
+        document.getElementById("city").innerText =
+        location.name + ", " + (location.country || "");
+
+        document.getElementById("date").innerText =
+        new Date().toDateString();
+
+        document.getElementById("icon").innerText =
+        getIcon(current.weather_code);
+
+        document.getElementById("temperature").innerText =
+        Math.round(current.temperature_2m) + "°C";
+
+        document.getElementById("condition").innerText =
+        getCondition(current.weather_code);
+
+        document.getElementById("humidity").innerText =
+        current.relative_humidity_2m + "%";
+
+        document.getElementById("wind").innerText =
+        current.wind_speed_10m + " km/h";
+
+        document.getElementById("feels").innerText =
+        Math.round(current.apparent_temperature) + "°C";
+
+        const forecast = document.getElementById("forecast");
+
+        forecast.innerHTML = "";
+
+        data.daily.time.forEach((day,index) => {
+
+            const date = new Date(day + "T12:00:00");
+
+            const dayName = date.toLocaleDateString("en-US", {
+                weekday: "short"
+            });
+
+            forecast.innerHTML += `
+                <div class="forecast-item">
+
+                    <strong>${dayName}</strong>
+
+                    <div class="icon">
+                        ${getIcon(data.daily.weather_code[index])}
+                    </div>
+
+                    <p>${getCondition(data.daily.weather_code[index])}</p>
+
+                    <strong>
+                        ${Math.round(data.daily.temperature_2m_max[index])}°
+                        /
+                        ${Math.round(data.daily.temperature_2m_min[index])}°
+                    </strong>
+
+                </div>
+            `;
+        });
+
+        message.innerText = "";
+
+    } catch(error) {
+
+        message.innerText = error.message ||
+        "Something went wrong. Please try again.";
+
+    }
+}
+
+document.getElementById("cityInput").addEventListener("keydown", function(event) {
+    if(event.key === "Enter") {
+        getWeather();
+    }
+});
+
+getWeather("Ahmedabad");
+
+</script>
+
+</body>
+</html>
+```
